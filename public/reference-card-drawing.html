@@ -1,0 +1,617 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Card — Dimensional Drawing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #FFFFFF;
+      --ink: #1A1A18;
+      --ink-2: #5A5A58;
+      --ink-3: #7A7A78;
+      --line: #1A1A18;
+      --line-light: #D8D8D4;
+      --panel: #F7F7F5;
+      --panel-2: #EFEFED;
+      --font: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F2F2EF;
+      color: var(--ink);
+      font-family: var(--font);
+      padding: 24px;
+    }
+    .page {
+      max-width: 1760px;
+      margin: 0 auto;
+    }
+    .title-block {
+      border: 1.2px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper);
+      margin-bottom: 20px;
+    }
+    .tb-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) repeat(5, minmax(0, 0.42fr));
+      border-bottom: 0.8px solid var(--ink);
+    }
+    .tb-cell {
+      padding: 14px 18px;
+      border-right: 0.8px solid var(--ink);
+      min-width: 0;
+    }
+    .tb-cell:last-child { border-right: none; }
+    .tb-label {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+    .tb-value {
+      display: block;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .tb-title {
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin: 0 0 10px 0;
+    }
+    .tb-scope {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 900px;
+    }
+    .tb-notes {
+      padding: 16px 18px 18px;
+      border-bottom: 0.8px solid var(--ink);
+    }
+    .tb-notes-title {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 32px;
+    }
+    .note {
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .note strong { color: var(--ink); font-weight: 600; }
+    .tb-vars {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .tb-vars span { white-space: nowrap; }
+    .tb-vars b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+    .sheet-wrap {
+      border: 1px solid #BFBFBA;
+      border-radius: 10px;
+      overflow-x: auto;
+      background: #FFFFFF;
+    }
+    .sheet-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 1100px;
+      height: auto;
+    }
+    .sheet-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      padding: 0 4px;
+    }
+    @media (max-width: 1100px) {
+      .tb-top { grid-template-columns: 1fr 1fr 1fr; }
+      .tb-top .tb-cell:first-child { grid-column: 1 / -1; border-right: none; border-bottom: 0.8px solid var(--ink); }
+      .tb-top .tb-cell:nth-child(3), .tb-top .tb-cell:nth-child(6) { border-right: none; }
+      .tb-top .tb-cell:nth-child(2), .tb-top .tb-cell:nth-child(3), .tb-top .tb-cell:nth-child(4) { border-bottom: 0.8px solid var(--ink); }
+    }
+    @media (max-width: 720px) {
+      body { padding: 12px; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .tb-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="title-block" aria-label="Title block">
+      <div class="tb-top">
+        <div class="tb-cell">
+          <h1 class="tb-title">Reference Card Module</h1>
+          <p class="tb-scope">Dimensional drawing for a portfolio reference/case card. The module carries an image slot, project meta, title, description and a detail list. Content is placeholder structure; dimensions define the layout system.</p>
+        </div>
+        <div class="tb-cell"><span class="tb-label">DWG No.</span><span class="tb-value">UI-RC-001</span></div>
+        <div class="tb-cell"><span class="tb-label">Rev.</span><span class="tb-value">A</span></div>
+        <div class="tb-cell"><span class="tb-label">Sheets</span><span class="tb-value">1 of 1</span></div>
+        <div class="tb-cell"><span class="tb-label">Units</span><span class="tb-value">px</span></div>
+        <div class="tb-cell"><span class="tb-label">Scale</span><span class="tb-value">As noted</span></div>
+      </div>
+      <div class="tb-notes">
+        <p class="tb-notes-title">Notes: (unless otherwise specified)</p>
+        <div class="notes-grid">
+          <p class="note"><strong>1.</strong> Do not scale drawing. Dimensions are in pixels at 1x.</p>
+          <p class="note"><strong>2.</strong> Text slots are placeholders. No text-width dimensions are given.</p>
+          <p class="note"><strong>3.</strong> Codes S/H/W/R/I are variables. Tables list name and value; derived values show formula and result.</p>
+          <p class="note"><strong>4.</strong> HUG = sized by content. FLEX = takes remaining space. FILL = matches parent width.</p>
+          <p class="note"><strong>5.</strong> Image slot accepts any media ratio defined by the project; crop is centered unless noted.</p>
+          <p class="note"><strong>6.</strong> Values marked [TBD] are project-dependent and must be confirmed before implementation.</p>
+        </div>
+      </div>
+      <div class="tb-vars">
+        <span><b>W1</b> card width = FLEX</span>
+        <span><b>W2</b> image width = FILL</span>
+        <span><b>H1</b> image height = W2 · RATIO</span>
+        <span><b>S1</b> body top = 20</span>
+        <span><b>S2</b> meta gap = 16</span>
+        <span><b>S3</b> title gap = 12</span>
+        <span><b>S4</b> detail gap = 24</span>
+        <span><b>R1</b> image radius = 2</span>
+      </div>
+    </section>
+
+    <div class="sheet-wrap">
+      <svg id="sheet" viewBox="0 0 1700 1060" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dimensional drawing of a reference card module with plan view, details and variable tables">
+        <defs>
+          <style>
+            .bg { fill: #FFFFFF; }
+            .ink { fill: #1A1A18; }
+            .ink2 { fill: #5A5A58; }
+            .ink3 { fill: #7A7A78; }
+            .line { stroke: #1A1A18; fill: none; }
+            .light { stroke: #8A8A86; fill: none; }
+            .hair { stroke: #1A1A18; fill: none; stroke-width: 0.7; }
+            .ext { stroke: #1A1A18; fill: none; stroke-width: 0.55; }
+            .object { stroke: #1A1A18; fill: none; stroke-width: 1.6; }
+            .object-thin { stroke: #1A1A18; fill: none; stroke-width: 1; }
+            .dash { stroke-dasharray: 5 3; }
+            .center { stroke-dasharray: 8 4 2 4; stroke: #6A6A66; fill: none; stroke-width: 0.7; }
+            .slot { fill: none; stroke: #6A6A66; stroke-width: 0.8; stroke-dasharray: 4 3; }
+            .slot-fill { fill: #F3F3F1; stroke: #6A6A66; stroke-width: 0.8; stroke-dasharray: 4 3; }
+            .image-fill { fill: #ECEAE7; stroke: #1A1A18; stroke-width: 1.2; }
+            .dim-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #1A1A18; }
+            .dim-text-sm { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #1A1A18; }
+            .note-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #1A1A18; }
+            .label { font-family: Arial, Helvetica, sans-serif; font-size: 9px; fill: #5A5A58; letter-spacing: 0.08em; text-transform: uppercase; }
+            .label-strong { font-family: Arial, Helvetica, sans-serif; font-size: 9px; fill: #1A1A18; letter-spacing: 0.08em; text-transform: uppercase; }
+            .view-title { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #1A1A18; letter-spacing: 0.1em; text-transform: uppercase; }
+            .view-sub { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #5A5A58; letter-spacing: 0.04em; text-transform: uppercase; }
+            .table-title { font-family: Arial, Helvetica, sans-serif; font-size: 10px; fill: #1A1A18; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+            .table-head { font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; fill: #5A5A58; letter-spacing: 0.06em; text-transform: uppercase; }
+            .table-cell { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #1A1A18; }
+            .table-cell-muted { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #5A5A58; }
+            .leader { stroke: #1A1A18; fill: none; stroke-width: 0.7; }
+            .dot { fill: #1A1A18; }
+            .xline { stroke: #8A8A86; stroke-width: 0.8; }
+          </style>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+            <path d="M0,0 L8,4 L0,8 z" fill="#1A1A18" />
+          </marker>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#B8B8B4" stroke-width="0.8" />
+          </pattern>
+        </defs>
+        <rect class="bg" x="0" y="0" width="1700" height="1060" />
+        <rect x="18" y="18" width="1664" height="1024" rx="18" ry="18" fill="none" stroke="#1A1A18" stroke-width="1.2" />
+        <g id="drawing"></g>
+      </svg>
+    </div>
+    <div class="sheet-footer">
+      <span>2026-12-22 | UI Component Reference</span>
+      <span>Reference Card Module, Architecture | 1/1</span>
+    </div>
+  </div>
+
+  <script>
+    const svg = document.getElementById('drawing');
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (name, attrs = {}, parent = svg) => {
+      const n = document.createElementNS(NS, name);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      parent.appendChild(n);
+      return n;
+    };
+    const txt = (x, y, text, cls = 'dim-text', attrs = {}, parent = svg) => {
+      const n = el('text', { x, y, class: cls, ...attrs }, parent);
+      n.textContent = text;
+      return n;
+    };
+    const line = (x1, y1, x2, y2, cls = 'hair', attrs = {}, parent = svg) => el('line', { x1, y1, x2, y2, class: cls, ...attrs }, parent);
+    const rect = (x, y, w, h, cls = 'object', attrs = {}, parent = svg) => el('rect', { x, y, width: w, height: h, class: cls, ...attrs }, parent);
+
+    function dimH(x1, x2, y, ext1Y, ext2Y, label, opts = {}) {
+      const { below = false, dx = 0, dy = 0, c = '' } = opts;
+      const mid = (x1 + x2) / 2;
+      const dir = ext1Y < y ? -1 : 1;
+      const e1a = ext1Y + dir * 3;
+      const e1b = y + dir * 5;
+      const e2a = ext2Y + dir * 3;
+      const e2b = y + dir * 5;
+      line(x1, e1a, x1, e1b, 'ext');
+      line(x2, e2a, x2, e2b, 'ext');
+      const span = Math.abs(x2 - x1);
+      if (span < 28) {
+        line(x1 - 18, y, x1, y, 'hair', { 'marker-end': 'url(#arr)' });
+        line(x2 + 18, y, x2, y, 'hair', { 'marker-end': 'url(#arr)' });
+        line(x1, y, x1 - 14, y, 'hair');
+        line(x2, y, x2 + 14, y, 'hair');
+        txt(x2 + 22 + dx, y + 4 + dy, label, 'dim-text' + (c ? ' ' + c : ''));
+      } else {
+        line(x1, y, x2, y, 'hair', { 'marker-start': 'url(#arr)', 'marker-end': 'url(#arr)' });
+        const t = txt(mid + dx, below ? y + 16 + dy : y - 7 + dy, label, 'dim-text' + (c ? ' ' + c : ''), { 'text-anchor': 'middle' });
+        t.setAttribute('paint-order', 'stroke');
+        t.setAttribute('stroke', '#FFFFFF');
+        t.setAttribute('stroke-width', '4');
+      }
+    }
+
+    function dimV(y1, y2, x, ext1X, ext2X, label, opts = {}) {
+      const { side = 'r' } = opts;
+      const mid = (y1 + y2) / 2;
+      const dir = ext1X < x ? -1 : 1;
+      line(ext1X + dir * 3, y1, x + dir * 5, y1, 'ext');
+      line(ext2X + dir * 3, y2, x + dir * 5, y2, 'ext');
+      const span = Math.abs(y2 - y1);
+      if (span < 28) {
+        line(x, y1 - 18, x, y1, 'hair', { 'marker-end': 'url(#arr)' });
+        line(x, y2 + 18, x, y2, 'hair', { 'marker-end': 'url(#arr)' });
+        line(x, y1, x, y1 - 14, 'hair');
+        line(x, y2, x, y2 + 14, 'hair');
+        txt(x + 6, y2 + 24, label, 'dim-text');
+      } else {
+        line(x, y1, x, y2, 'hair', { 'marker-start': 'url(#arr)', 'marker-end': 'url(#arr)' });
+        if (side === 'l') {
+          const t = txt(x - 7, mid + 4, label, 'dim-text', { 'text-anchor': 'end' });
+          t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#FFFFFF'); t.setAttribute('stroke-width', '4');
+        } else {
+          const t = txt(x + 7, mid + 4, label, 'dim-text');
+          t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#FFFFFF'); t.setAttribute('stroke-width', '4');
+        }
+      }
+    }
+
+    function callout(px, py, ex, ey, labelText, dir = 'r') {
+      line(px, py, ex, ey, 'leader');
+      const sx = dir === 'r' ? ex + 28 : ex - 28;
+      line(ex, ey, sx, ey, 'leader');
+      el('circle', { cx: px, cy: py, r: 2.2, class: 'dot' });
+      txt(dir === 'r' ? sx + 6 : sx - 6, ey + 4, labelText, 'dim-text-sm', { 'text-anchor': dir === 'r' ? 'start' : 'end' });
+    }
+
+    function rad(cornerX, cornerY, r, pos, labelText, len = 34) {
+      const dirs = { tl:[-1,-1], tr:[1,-1], bl:[-1,1], br:[1,1] };
+      const [dx,dy] = dirs[pos];
+      const cx = cornerX + dx * r;
+      const cy = cornerY + dy * r;
+      const p0 = { x: cornerX + dx * r, y: cornerY };
+      const p1 = { x: cornerX, y: cornerY + dy * r };
+      const midA = (Math.atan2(p0.y-cy, p0.x-cx) + Math.atan2(p1.y-cy, p1.x-cx)) / 2;
+      const px = cx + Math.cos(midA) * r;
+      const py = cy + Math.sin(midA) * r;
+      const ex = px + dx * len;
+      const ey = py + dy * len;
+      el('path', { d: `M ${p0.x} ${p0.y} A ${r} ${r} 0 0 ${pos==='tr'||pos==='bl'?0:1} ${p1.x} ${p1.y}`, class: 'object-thin' });
+      line(px, py, ex, ey, 'leader');
+      const sx = ex + dx * 18;
+      line(ex, ey, sx, ey, 'leader');
+      el('circle', { cx: px, cy: py, r: 1.8, class: 'dot' });
+      txt(sx + (dx>0?4:-4), ey + 4, labelText, 'dim-text-sm', { 'text-anchor': dx>0 ? 'start':'end' });
+    }
+
+    function noteBox(x, y, n) {
+      const g = el('g');
+      rect(x, y, 18, 18, 'object-thin', { rx: 0, ry: 0 }, g);
+      txt(x + 9, y + 12.5, String(n), 'dim-text-sm', { 'text-anchor': 'middle', 'font-weight': '700' }, g);
+    }
+
+    function detailRef(cx, cy, r, labelText, lx, ly) {
+      el('circle', { cx, cy, r, class: 'object-thin dash' });
+      line(cx + r * 0.72, cy - r * 0.72, lx, ly, 'leader');
+      line(lx, ly, lx + 30, ly, 'leader');
+      txt(lx + 34, ly + 4, labelText, 'label-strong');
+    }
+
+    function table(x, y, title, rows) {
+      txt(x, y, title, 'table-title');
+      y += 10;
+      const widths = [46, 132, 170];
+      const headers = ['Code', 'Variable', 'Value'];
+      let cx = x;
+      headers.forEach((h, i) => { txt(cx, y + 14, h, 'table-head'); cx += widths[i]; });
+      y += 20;
+      line(x, y, x + widths.reduce((a,b)=>a+b,0), y, 'hair');
+      rows.forEach((row) => {
+        y += 18;
+        txt(x, y, row[0], 'table-cell');
+        txt(x + widths[0], y, row[1], 'table-cell-muted');
+        txt(x + widths[0] + widths[1], y, row[2], 'table-cell');
+      });
+      y += 8;
+      line(x, y, x + widths.reduce((a,b)=>a+b,0), y, 'hair');
+      return y + 18;
+    }
+
+    function notesBlock(x, y, items) {
+      txt(x, y, 'Notes', 'view-title');
+      y += 18;
+      items.forEach(([n, textValue]) => {
+        if (n) {
+          noteBox(x, y - 11, n);
+          txt(x + 28, y + 2, textValue, 'note-text');
+        } else {
+          txt(x, y + 2, textValue, 'note-text');
+        }
+        y += 22;
+      });
+      return y;
+    }
+
+    // --- Layout constants (drawing units) ---
+    const cardX = 470;
+    const cardY = 170;
+    const cardW = 520;
+    const imgH = 330;
+    const bodyTop = 20; // S1
+    const metaH = 14;
+    const metaGap = 16; // S2
+    const titleH = 30;
+    const titleGap = 12; // S3
+    const descH = 44;
+    const detailGap = 24; // S4
+    const detailRowH = 28;
+    const detailRows = 3;
+    const detailsH = detailRows * detailRowH;
+    const bodyH = bodyTop + metaH + metaGap + titleH + titleGap + descH + detailGap + detailsH + 20;
+    const cardH = imgH + bodyH;
+    const innerX = cardX;
+    const innerW = cardW;
+
+    // Main card outline (module boundary)
+    // image
+    rect(cardX, cardY, cardW, imgH, 'image-fill', { rx: 2, ry: 2 });
+    // image X
+    line(cardX, cardY, cardX + cardW, cardY + imgH, 'xline');
+    line(cardX + cardW, cardY, cardX, cardY + imgH, 'xline');
+    txt(cardX + cardW / 2, cardY + imgH / 2 - 6, 'IMAGE SLOT', 'label-strong', { 'text-anchor': 'middle' });
+    txt(cardX + cardW / 2, cardY + imgH / 2 + 12, 'FILL · RATIO = [PROJECT]', 'label', { 'text-anchor': 'middle' });
+
+    // body area guide
+    rect(cardX, cardY + imgH, cardW, bodyH, 'slot', { rx: 0 });
+
+    // meta row
+    const metaY = cardY + imgH + bodyTop;
+    rect(innerX, metaY, 110, metaH, 'slot-fill');
+    txt(innerX + 6, metaY + 10, 'META / TYPE', 'label');
+    rect(innerX + innerW - 52, metaY, 52, metaH, 'slot-fill');
+    txt(innerX + innerW - 46, metaY + 10, 'YEAR', 'label');
+    // centerline for meta row
+    line(cardX - 40, metaY + metaH / 2, cardX + cardW + 40, metaY + metaH / 2, 'center');
+
+    // title
+    const titleY = metaY + metaH + metaGap;
+    rect(innerX, titleY, 360, titleH, 'slot-fill');
+    txt(innerX + 8, titleY + 19, 'TITLE SLOT · FLEX', 'label-strong');
+
+    // description
+    const descY = titleY + titleH + titleGap;
+    rect(innerX, descY, cardW - 40, 18, 'slot-fill');
+    rect(innerX, descY + 24, cardW - 120, 18, 'slot-fill');
+    txt(innerX + 8, descY + 12, 'DESCRIPTION SLOT · FLEX · 2 LINES MAX', 'label');
+    txt(innerX + 8, descY + 36, 'SUPPORTING LINE', 'label');
+
+    // detail list
+    const detY = descY + descH + detailGap;
+    line(innerX, detY, innerX + innerW, detY, 'hair');
+    for (let i = 0; i < detailRows; i++) {
+      const ry = detY + i * detailRowH;
+      if (i > 0) line(innerX, ry, innerX + innerW, ry, 'light');
+      rect(innerX, ry + 7, 80, 12, 'slot-fill');
+      rect(innerX + 140, ry + 7, 180, 12, 'slot-fill');
+      txt(innerX + 4, ry + 16, 'LABEL', 'label');
+      txt(innerX + 144, ry + 16, 'VALUE SLOT · FLEX', 'label');
+      if (i === detailRows - 1) line(innerX, ry + detailRowH, innerX + innerW, ry + detailRowH, 'hair');
+    }
+
+    // outer card boundary marker (full module)
+    rect(cardX, cardY, cardW, cardH, 'object', { rx: 0, 'stroke-dasharray': 'none', opacity: 0 });
+
+    // View title
+    txt(cardX, cardY - 54, 'Plan / module anatomy', 'view-title');
+    txt(cardX, cardY - 38, 'Scale 1:1 · reference card with image, meta, content and detail list', 'view-sub');
+
+    // Horizontal dims (top)
+    dimH(cardX, cardX + cardW, cardY - 18, cardY, cardY, 'W1  card-w = FLEX / COLUMN');
+
+    // image width inside
+    dimH(cardX, cardX + cardW, cardY + imgH + 10, cardY + imgH, cardY + imgH, 'W2  image = FILL (W1)', { below: true });
+
+    // Vertical dims (left)
+    dimV(cardY, cardY + imgH, cardX - 58, cardX, cardX, 'H1  image-h = W2 · RATIO', { side: 'l' });
+    dimV(cardY + imgH, cardY + cardH, cardX - 58, cardX, cardX, 'H2  body-h = HUG', { side: 'l' });
+    dimV(cardY, cardY + cardH, cardX - 104, cardX, cardX, 'H3  module-h = H1 + H2', { side: 'l' });
+
+    // Right side internal dims
+    const rx = cardX + cardW + 54;
+    dimV(cardY + imgH, metaY, rx, cardX + cardW, innerX + innerW, 'S1');
+    dimV(metaY, metaY + metaH, rx + 44, innerX + 110, innerX + 110, 'H4');
+    dimV(metaY + metaH, titleY, rx, innerX + 360, innerX + 360, 'S2');
+    dimV(titleY, titleY + titleH, rx + 44, innerX + 360, innerX + 360, 'H5');
+    dimV(titleY + titleH, descY, rx, innerX + 360, innerX + 360, 'S3');
+    dimV(descY, descY + descH, rx + 44, innerX + cardW - 40, innerX + cardW - 40, 'H6');
+    dimV(descY + descH, detY, rx, innerX + innerW, innerX + innerW, 'S4');
+    dimV(detY, detY + detailRowH, rx + 44, innerX + innerW, innerX + innerW, 'H7');
+
+    // note markers
+    noteBox(cardX + cardW - 34, cardY + 14, 1);
+    noteBox(cardX + cardW - 34, metaY - 2, 2);
+    noteBox(innerX + 366, titleY + 6, 3);
+    noteBox(cardX + cardW - 34, detY + 8, 4);
+
+    // detail refs
+    detailRef(cardX + cardW, cardY, 26, 'DETAIL A', cardX + cardW + 70, cardY - 30);
+    detailRef(innerX + 140, detY + detailRowH * 1.5, 30, 'DETAIL B', cardX + cardW + 70, detY + 52);
+
+    // Notes
+    notesBlock(70, 110, [
+      [1, 'Image slot fills module width. Ratio is project-defined (e.g. 4:5, 4:3, 16:10).'],
+      [2, 'Meta row: type left, year right. Baseline aligned; both HUG.'],
+      [3, 'Title is primary content anchor. Max width may be constrained by W3.'],
+      [4, 'Detail list is optional. Rows share H7; labels align in one column.'],
+      [0, 'Reference media is placed inside IMAGE SLOT; caption/credit sits outside the module.'],
+      [0, 'Use consistent spacing tokens across all reference cards in a section.']
+    ]);
+
+    // Small detail A: image corner radius
+    const daX = 1120;
+    const daY = 150;
+    txt(daX, daY - 24, 'Detail A', 'view-title');
+    txt(daX, daY - 10, 'Scale 4:1 · image corner', 'view-sub');
+    const dBox = 180;
+    rect(daX, daY, dBox, dBox, 'image-fill', { rx: 0 });
+    // show zoomed corner
+    el('path', { d: `M ${daX} ${daY + 70} L ${daX} ${daY + 8} Q ${daX} ${daY} ${daX + 8} ${daY} L ${daX + 120} ${daY}`, class: 'object', style: 'fill:none' });
+    line(daX, daY + 70, daX, daY + dBox, 'light');
+    line(daX + 120, daY, daX + dBox, daY, 'light');
+    // radius annotation
+    const rCornerX = daX;
+    const rCornerY = daY;
+    const rR = 32;
+    line(daX + rR, daY + rR, daX + rR, daY, 'ext');
+    line(daX + rR, daY + rR, daX, daY + rR, 'ext');
+    line(daX + rR, daY + rR, daX + rR + 52, daY + rR + 30, 'leader');
+    line(daX + rR + 52, daY + rR + 30, daX + rR + 82, daY + rR + 30, 'leader');
+    el('circle', { cx: daX + rR, cy: daY + rR, r: 1.8, class: 'dot' });
+    txt(daX + rR + 86, daY + rR + 34, 'R1  image radius = 2', 'dim-text-sm');
+    // crop mark
+    txt(daX, daY + dBox + 24, 'Image crops to frame. No inner stroke.', 'note-text');
+
+    // Detail B: detail row
+    const dbX = 1120;
+    const dbY = 430;
+    txt(dbX, dbY - 24, 'Detail B', 'view-title');
+    txt(dbX, dbY - 10, 'Scale 2:1 · detail row', 'view-sub');
+    const rowW = 420;
+    const rowH = 56;
+    rect(dbX, dbY, rowW, rowH, 'object-thin');
+    line(dbX, dbY, dbX + rowW, dbY, 'hair');
+    line(dbX, dbY + rowH, dbX + rowW, dbY + rowH, 'hair');
+    rect(dbX + 16, dbY + 20, 120, 16, 'slot-fill');
+    rect(dbX + 180, dbY + 20, 200, 16, 'slot-fill');
+    txt(dbX + 20, dbY + 32, 'LABEL SLOT', 'label');
+    txt(dbX + 184, dbY + 32, 'VALUE SLOT · FLEX', 'label');
+    dimV(dbY, dbY + rowH, dbX + rowW + 28, dbX + rowW, dbX + rowW, 'H7  row-h = 28');
+    dimH(dbX, dbX + 16, dbY + rowH + 28, dbY + rowH, dbY + rowH, 'S5', { below: true });
+    dimH(dbX + 16, dbX + 136, dbY - 20, dbY, dbY + 20, 'W4  label col = 120');
+    dimH(dbX + 136, dbX + 180, dbY + rowH + 28, dbY + rowH, dbY + 20, 'S6', { below: true });
+    // baseline
+    line(dbX - 10, dbY + 32, dbX + rowW + 10, dbY + 32, 'center');
+
+    // Spacing/detail strip under main card
+    const stY = cardY + cardH + 70;
+    txt(cardX, stY, 'Spacing stack', 'view-title');
+    txt(cardX, stY + 16, 'Scale 1:1 · vertical rhythm', 'view-sub');
+    // draw a simplified vertical strip
+    const sx = cardX;
+    const sy = stY + 46;
+    const sw = 320;
+    const blocks = [
+      { h: 14, label: 'META', tone: 'slot-fill' },
+      { h: 16, gap: 16, gapLabel: 'S2' },
+      { h: 24, label: 'TITLE', tone: 'slot-fill' },
+      { h: 12, gap: 12, gapLabel: 'S3' },
+      { h: 34, label: 'DESCRIPTION', tone: 'slot-fill' },
+      { h: 24, gap: 24, gapLabel: 'S4' },
+      { h: 56, label: 'DETAIL LIST', tone: 'slot' }
+    ];
+    // Render blocks manually for clarity
+    let cy = sy;
+    // meta
+    rect(sx, cy, 140, 14, 'slot-fill'); txt(sx + 6, cy + 10, 'META', 'label'); cy += 14;
+    // S2
+    dimV(cy, cy + 16, sx + sw + 30, sx + 140, sx + 240, 'S2'); cy += 16;
+    // title
+    rect(sx, cy, 240, 24, 'slot-fill'); txt(sx + 6, cy + 16, 'TITLE', 'label'); cy += 24;
+    // S3
+    dimV(cy, cy + 12, sx + sw + 30, sx + 240, sx + 240, 'S3'); cy += 12;
+    // desc
+    rect(sx, cy, sw, 14, 'slot-fill'); rect(sx, cy + 18, sw - 80, 14, 'slot-fill'); txt(sx + 6, cy + 10, 'DESCRIPTION', 'label'); cy += 34;
+    // S4
+    dimV(cy, cy + 24, sx + sw + 30, sx + sw, sx + sw, 'S4'); cy += 24;
+    // details
+    rect(sx, cy, sw, 56, 'slot');
+    line(sx, cy, sx + sw, cy, 'hair');
+    line(sx, cy + 28, sx + sw, cy + 28, 'light');
+    line(sx, cy + 56, sx + sw, cy + 56, 'hair');
+    txt(sx + 6, cy + 18, 'DETAIL ROW', 'label');
+    txt(sx + 6, cy + 46, 'DETAIL ROW', 'label');
+    dimV(cy, cy + 28, sx - 30, sx, sx, 'H7', { side: 'l' });
+    dimV(cy + 28, cy + 56, sx - 30, sx, sx, 'H7', { side: 'l' });
+
+    // Tables on right
+    let ty = 660;
+    const tx = 1120;
+    ty = table(tx, ty, 'Spacing', [
+      ['S1', 'body top', '20'],
+      ['S2', 'meta to title', '16'],
+      ['S3', 'title to description', '12'],
+      ['S4', 'description to details', '24'],
+      ['S5', 'row inset', '16'],
+      ['S6', 'label to value', '44']
+    ]);
+    ty = table(tx, ty, 'Size', [
+      ['W1', 'card width', 'FLEX / column'],
+      ['W2', 'image width', 'FILL (= W1)'],
+      ['W3', 'title max width', '360 (recommended)'],
+      ['W4', 'detail label column', '120'],
+      ['H1', 'image height', 'W2 · RATIO'],
+      ['H4', 'meta row height', '14 (HUG)'],
+      ['H5', 'title block height', '28–36 (HUG)'],
+      ['H6', 'description block', '44 (2 lines)'],
+      ['H7', 'detail row height', '28']
+    ]);
+    ty = table(tx, ty, 'Radius / media', [
+      ['R1', 'image radius', '2'],
+      ['RATIO', 'image aspect', 'project-defined'],
+      ['CROP', 'image crop', 'center [TBD]']
+    ]);
+
+    // Footer note inside sheet
+    txt(70, 1025, 'NOTE: ALL CONTENT AREAS ARE PLACEHOLDERS. REFERENCE IMAGES, COPY AND PROJECT DATA ARE INSERTED PER CASE.', 'label');
+  </script>
+</body>
+</html>
