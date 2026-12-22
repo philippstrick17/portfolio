@@ -4,7 +4,6 @@
   --ink-2: #5C5C58;
   --line: rgba(31, 31, 29, 0.1);
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
 
   font-family: var(--font-sans);
   line-height: 1.5;

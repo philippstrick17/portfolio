@@ -1,74 +1,19 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import './App.css'
-
-const services = [
-  {
-    id: '01',
-    name: 'Social Media Management',
-    description: 'Planung, Content und Betreuung für einen stimmigen Auftritt.',
-  },
-  {
-    id: '02',
-    name: 'Fotografie',
-    description: 'Portraits, Reportagen und Bilder für Marken und Projekte.',
-  },
-  {
-    id: '03',
-    name: 'Videografie',
-    description: 'Kurze Videos, Imagefilme und Inhalte für Social Media.',
-  },
-  {
-    id: '04',
-    name: 'Produktionsleitung',
-    description: 'Organisation, Abläufe und Koordination rund um den Dreh.',
-  },
-  {
-    id: '05',
-    name: 'Websites',
-    description: 'Klare Seiten, die Inhalte verständlich präsentieren.',
-  },
-]
-
-const socialProjects = [
-  {
-    title: 'Social-Media-Auftritt für Marke / Projekt',
-    label: 'Social Media',
-    image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Platzhalterbild für ein Social-Media-Projekt',
-    text: 'Hier kommt ein kurzes Projektbeispiel rein: Was war das Ziel, welche Inhalte wurden erstellt und was ist entstanden?',
-  },
-  {
-    title: 'Kampagne oder Content-Serie',
-    label: 'Social Media',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Platzhalterbild für eine Kampagne',
-    text: 'Platz für eine zweite Referenz. Zum Beispiel eine Kampagne, ein Relaunch oder eine laufende Betreuung.',
-  },
-]
-
-const socialVideos = [
-  {
-    title: 'Social-Media-Video 1',
-    src: '/videos/007.mp4',
-  },
-  {
-    title: 'Social-Media-Video 2',
-    src: '/videos/Timeline 2.mov',
-  },
-  {
-    title: 'Social-Media-Video 3',
-    src: '/videos/AQOrltTp_qzMTXoon8C57sysiyFh3J9z9A4b-vAT9y6xP6K9Ll-f0PvFu4LS1t_dIX144YfHV4SgUlV0qg9uxzZqJVIulZdgI9RwMC8.mp4',
-  },
-]
+import { content } from './content'
 
 function SocialVideo({
   video,
   isSoundOn,
   onToggleSound,
+  soundOnLabel,
+  soundOffLabel,
 }: {
   video: { title: string; src: string }
   isSoundOn: boolean
   onToggleSound: () => void
+  soundOnLabel: string
+  soundOffLabel: string
 }) {
   const ref = useRef<HTMLVideoElement>(null)
 
@@ -113,9 +58,9 @@ function SocialVideo({
           type="button"
           className="sound-toggle"
           onClick={onToggleSound}
-          aria-label={isSoundOn ? `Ton aus für ${video.title}` : `Ton an für ${video.title}`}
+          aria-label={isSoundOn ? `${soundOnLabel} — ${video.title}` : `${soundOffLabel} — ${video.title}`}
           aria-pressed={isSoundOn}
-          title={isSoundOn ? 'Ton aus' : 'Ton an'}
+          title={isSoundOn ? soundOnLabel : soundOffLabel}
         >
           {isSoundOn ? (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -136,44 +81,6 @@ function SocialVideo({
     </figure>
   )
 }
-
-const videoProjects = [
-  {
-    title: 'Imagefilm / Markenfilm',
-    label: 'Videografie',
-    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Platzhalterbild für ein Videoprojekt',
-    text: 'Kurze Beschreibung zum Video: Worum ging es, welche Stimmung sollte entstehen und wo wurde es eingesetzt?',
-  },
-  {
-    title: 'Social-Video / Kurzformat',
-    label: 'Videografie',
-    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Platzhalterbild für einen Videoschnitt',
-    text: 'Platz für ein zweites Beispiel, etwa Reels, Kurzclips oder ein wiederkehrendes Videoformat.',
-  },
-]
-
-const photos = [
-  {
-    src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Platzhalterbild für eine Reportage',
-    label: 'Reportage',
-    size: 'wide',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Platzhalterbild für ein Portrait',
-    label: 'Portrait',
-    size: 'tall',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80',
-    alt: 'Platzhalterbild für ein Detailfoto',
-    label: 'Detail',
-    size: 'tall',
-  },
-]
 
 function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -196,18 +103,19 @@ function App() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+  const { header, hero, work, services, contact, footer } = content
 
   return (
     <div className="page">
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="nav">
           <a className="brand" href="#top">
-            Philipp Salgert
+            {header.brand}
           </a>
 
           <button
             className="menu-toggle"
-            aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-label={menuOpen ? header.menuCloseLabel : header.menuOpenLabel}
             aria-expanded={menuOpen}
             aria-controls="site-nav"
             onClick={() => setMenuOpen((v) => !v)}
@@ -222,9 +130,9 @@ function App() {
           </button>
 
           <nav id="site-nav" className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Hauptnavigation">
-            <a href="#arbeit" onClick={closeMenu}>Arbeiten</a>
-            <a href="#leistungen" onClick={closeMenu}>Leistungen</a>
-            <a href="#kontakt" onClick={closeMenu}>Kontakt</a>
+            {header.nav.map((item) => (
+              <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
+            ))}
           </nav>
         </div>
       </header>
@@ -233,24 +141,19 @@ function App() {
         <section className="hero">
           <div className="container hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow">Portfolio</p>
-              <h1 className="hero-title">
-                Social Media, Foto, Video und Web.
-              </h1>
-              <p className="hero-lead">
-                Ich unterstütze bei Inhalten und Produktionen — von der Idee bis zum fertigen Ergebnis.
-                Diese Seite ist eine einfache Übersicht mit Platz für Referenzen.
-              </p>
+              <p className="eyebrow">{hero.eyebrow}</p>
+              <h1 className="hero-title">{hero.title}</h1>
+              <p className="hero-lead">{hero.lead}</p>
               <div className="hero-actions">
-                <a className="btn-primary" href="#arbeit">Arbeiten ansehen</a>
-                <a className="btn-secondary" href="#kontakt">Kontakt</a>
+                <a className="btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+                <a className="btn-secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
               </div>
             </div>
 
             <figure className="hero-image">
               <img
-                src="/images/IMG_0264.jpg?v=2"
-                alt="Portfolio Bild 1"
+                src={hero.image.src}
+                alt={hero.image.alt}
                 loading="eager"
                 fetchPriority="high"
               />
@@ -262,11 +165,11 @@ function App() {
           <div className="container">
             <div className="subsection">
               <div className="subsection-head">
-                <h3 className="subsection-title">Social Media Management</h3>
-                <p className="subsection-text">Strategie, Content und Betreuung.</p>
+                <h3 className="subsection-title" id="work-title">{work.socialMedia.title}</h3>
+                <p className="subsection-text">{work.socialMedia.description}</p>
               </div>
-              <div className="project-grid">
-                {socialProjects.map((project) => (
+              <div className="project-grid project-grid-social">
+                {work.socialMedia.projects.map((project) => (
                   <article className="project-card" key={project.title}>
                     <figure className="project-image">
                       <img src={project.image} alt={project.alt} loading="lazy" />
@@ -280,16 +183,18 @@ function App() {
 
               <div className="video-block">
                 <div className="subsection-head video-head">
-                  <h4 className="video-block-title">Social-Media-Videos</h4>
-                  <p className="subsection-text">Kurze Einblicke im 9:16-Format.</p>
+                  <h4 className="video-block-title">{work.socialMedia.videosTitle}</h4>
+                  <p className="subsection-text">{work.socialMedia.videosDescription}</p>
                 </div>
                 <div className="video-grid">
-                  {socialVideos.map((video) => (
+                  {work.socialMedia.videos.map((video) => (
                     <SocialVideo
                       key={video.src}
                       video={video}
                       isSoundOn={activeSound === video.src}
                       onToggleSound={() => setActiveSound((prev) => (prev === video.src ? null : video.src))}
+                      soundOnLabel={work.socialMedia.soundOnLabel}
+                      soundOffLabel={work.socialMedia.soundOffLabel}
                     />
                   ))}
                 </div>
@@ -298,11 +203,11 @@ function App() {
 
             <div className="subsection" id="fotografie">
               <div className="subsection-head">
-                <h3 className="subsection-title">Fotografie</h3>
-                <p className="subsection-text">Platz für Portraits, Reportagen und Kampagnenbilder.</p>
+                <h3 className="subsection-title">{work.photography.title}</h3>
+                <p className="subsection-text">{work.photography.description}</p>
               </div>
               <div className="photo-grid">
-                {photos.map((photo) => (
+                {work.photography.items.map((photo) => (
                   <figure className={`photo-card ${photo.size}`} key={photo.label}>
                     <img src={photo.src} alt={photo.alt} loading="lazy" />
                     <figcaption className="photo-label">{photo.label}</figcaption>
@@ -313,11 +218,11 @@ function App() {
 
             <div className="subsection" id="videografie">
               <div className="subsection-head">
-                <h3 className="subsection-title">Videografie</h3>
-                <p className="subsection-text">Platz für Imagefilme, Social Videos und weitere Projekte.</p>
+                <h3 className="subsection-title">{work.videography.title}</h3>
+                <p className="subsection-text">{work.videography.description}</p>
               </div>
               <div className="project-grid">
-                {videoProjects.map((project) => (
+                {work.videography.projects.map((project) => (
                   <article className="project-card" key={project.title}>
                     <figure className="project-image">
                       <img src={project.image} alt={project.alt} loading="lazy" />
@@ -332,27 +237,24 @@ function App() {
 
             <div className="subsection" id="produktion">
               <div className="subsection-head">
-                <h3 className="subsection-title">Produktionsleitung</h3>
-                <p className="subsection-text">Damit vor Ort alles reibungslos läuft.</p>
+                <h3 className="subsection-title">{work.production.title}</h3>
+                <p className="subsection-text">{work.production.description}</p>
               </div>
               <div className="feature-layout">
                 <figure className="feature-image">
                   <img
-                    src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80"
-                    alt="Platzhalterbild für Produktion oder Behind-the-Scenes"
+                    src={work.production.image.src}
+                    alt={work.production.image.alt}
                     loading="lazy"
                   />
-                  <figcaption className="image-note">Platzhalterbild — Behind-the-Scenes / Produktion</figcaption>
+                  <figcaption className="image-note">{work.production.image.caption}</figcaption>
                 </figure>
                 <div className="feature-copy">
-                  <p className="feature-text">
-                    Bei Produktionen geht es oft um viele kleine Dinge gleichzeitig. Ich unterstütze dabei,
-                    dass Abläufe klar sind und das Team sich auf die eigentliche Arbeit konzentrieren kann.
-                  </p>
+                  <p className="feature-text">{work.production.text}</p>
                   <ul className="simple-list">
-                    <li>Planung und Vorbereitung</li>
-                    <li>Koordination am Set</li>
-                    <li>Abläufe und Zeitplan im Blick behalten</li>
+                    {work.production.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -360,24 +262,21 @@ function App() {
 
             <div className="subsection" id="websites">
               <div className="subsection-head">
-                <h3 className="subsection-title">Websites</h3>
-                <p className="subsection-text">Einfache, klare Websites für Projekte und Auftritte.</p>
+                <h3 className="subsection-title">{work.websites.title}</h3>
+                <p className="subsection-text">{work.websites.description}</p>
               </div>
               <article className="website-card">
                 <figure className="project-image project-image-wide">
                   <img
-                    src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=80"
-                    alt="Platzhalterbild für eine Website-Referenz"
+                    src={work.websites.project.image}
+                    alt={work.websites.project.alt}
                     loading="lazy"
                   />
                 </figure>
                 <div className="website-copy">
-                  <p className="project-label">Website-Referenz</p>
-                  <h4 className="project-title">Projektname / Website</h4>
-                  <p className="project-text">
-                    Platz für eine Website-Referenz. Hier kann kurz stehen, was gemacht wurde:
-                    zum Beispiel Konzept, Gestaltung und Umsetzung.
-                  </p>
+                  <p className="project-label">{work.websites.project.label}</p>
+                  <h4 className="project-title">{work.websites.project.title}</h4>
+                  <p className="project-text">{work.websites.project.text}</p>
                 </div>
               </article>
             </div>
@@ -387,11 +286,11 @@ function App() {
         <section className="section section-soft" id="leistungen" aria-labelledby="services-title">
           <div className="container">
             <div className="section-intro section-intro-small">
-              <p className="eyebrow">Leistungen</p>
-              <h2 className="section-title" id="services-title">Wobei ich helfen kann.</h2>
+              <p className="eyebrow">{services.eyebrow}</p>
+              <h2 className="section-title" id="services-title">{services.title}</h2>
             </div>
             <div className="services-list">
-              {services.map((service) => (
+              {services.items.map((service) => (
                 <div className="service-row" key={service.id}>
                   <span className="service-name">{service.name}</span>
                   <p className="service-desc">{service.description}</p>
@@ -404,17 +303,14 @@ function App() {
         <section className="section" id="kontakt" aria-labelledby="contact-title">
           <div className="container contact-layout">
             <div>
-              <p className="eyebrow">Kontakt</p>
-              <h2 className="section-title" id="contact-title">Lass uns kurz sprechen.</h2>
-              <p className="section-text">
-                Wenn du ein Projekt planst oder jemanden für Content, Produktion oder eine Website suchst,
-                schreib mir einfach.
-              </p>
+              <p className="eyebrow">{contact.eyebrow}</p>
+              <h2 className="section-title" id="contact-title">{contact.title}</h2>
+              <p className="section-text">{contact.text}</p>
             </div>
             <div className="contact-card">
-              <p className="contact-label">E-Mail</p>
-              <a className="contact-mail" href="mailto:hallo@deinname.de">hallo@deinname.de</a>
-              <p className="contact-small">Platzhalter — bitte durch deine echte Adresse ersetzen.</p>
+              <p className="contact-label">{contact.emailLabel}</p>
+              <a className="contact-mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+              <p className="contact-small">{contact.note}</p>
             </div>
           </div>
         </section>
@@ -422,8 +318,8 @@ function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p className="footer-name">Philipp Salgert</p>
-          <p className="footer-note">Portfolio 2026</p>
+          <p className="footer-name">{footer.name}</p>
+          <p className="footer-note">{footer.note}</p>
         </div>
       </footer>
     </div>
